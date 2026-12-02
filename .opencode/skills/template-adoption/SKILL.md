@@ -2,7 +2,7 @@
 name: template-adoption
 description: "Reconcile an initial copier-pyproject adoption, an update to a newer template version, or a post-update audit against the project's existing behavior. Use for overlapping workflows, Copier conflicts, custom tooling, stale commands, and documentation drift. Repository-settings setup belongs to repo-setup."
 # Content-Hash: blake3:9f7470340805305ce74809b71349976eb7a51b24442f1535f79125c861e0f7f1
-# Source-Hash: blake3:29b7ebc06cc74f17069856fbcce71df6748aec037616fbfa4d43143f27e6dcce
+# Source-Hash: blake3:e987d77367037fc27574a19c61a749251056d12b4f6bfa0c8de88c64ba0cf5d5
 ---
 
 # Reconcile template adoption and updates

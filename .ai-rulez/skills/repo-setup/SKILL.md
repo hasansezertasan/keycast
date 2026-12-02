@@ -41,13 +41,23 @@ collect blockers and report them together.
   is unknown, ask the user; a failed API call alone does not prove eligibility.
   Record the reason and skip that step's commands and checks.
 - **Required** — everything above the `Optional integrations` heading,
-  *except* the deferred GitHub Pages step below. A red check here must be
-  resolved for the project to work unless the guide marks it not applicable.
-- **Deferred** — the **GitHub Pages** step (the PR doc previews ride on the same
-  `gh-pages` branch and need no separate step). It depends on that branch, which
-  the first release's `deploy-docs` job creates, so its `[CHECK]` is expected red
-  on a fresh repo. **Never** run its `[AGENT]` command or stop on it before the
-  first release — record it as "deferred" and continue.
+  *except* the deferred steps below while their precondition is unmet. A red
+  check here must be resolved for the project to work unless the guide marks it
+  not applicable.
+- **Deferred** — a step whose precondition does not hold yet. Once it holds, the
+  step is **Required**.
+  - **GitHub Pages** (the PR doc previews ride on the same `gh-pages` branch and
+    need no separate step). Precondition: the `gh-pages` branch exists
+    (`gh api repos/{owner}/{repo}/branches/gh-pages` succeeds). The first
+    release's `deploy-docs` job creates it, so its `[CHECK]` is expected red on a
+    fresh repo.
+  - **Branch protection**. Precondition: the template scaffolding is on the
+    default branch (`gh api "repos/{owner}/{repo}/contents/.github/workflows/check-pr-title.yml?ref=<default branch>"`
+    succeeds). Before that, the first pull request cannot report the
+    `pull_request_target` contexts the ruleset requires and stays blocked — see
+    the guide's "Apply protection *after* the first merge" note. If the user
+    chooses to admin-merge that first pull request instead, the step is
+    Required.
 - **Deferred integration** — an optional integration whose prerequisite is
   unavailable, as specified in the guide. Record the prerequisite, skip its
   commands and checks, and continue.
@@ -69,8 +79,9 @@ or checks. For each remaining step, run its `[CHECK]` (the shell block under `**
 exit 0 means done. On a red check, branch on the step's class:
 
 1. **Green** → done. Say so briefly, continue.
-2. **Deferred + red** → record "deferred until after the first release" and
-   **continue** to the next step. Do not run its `[AGENT]` command.
+2. **Deferred + red** → check the step's precondition. Unmet → record
+   "deferred until <precondition>" and **continue** to the next step; do not run
+   its `[AGENT]` command. Met → handle it as **Required** (case 3 or 4).
 3. **Required `[AGENT]` + red** → run the `[AGENT]` command, re-run the
    `[CHECK]`. Green → continue. Still red → record it as a **blocker** (with the
    command output) and continue; do not abort the rest of the walk.
