@@ -2,8 +2,8 @@
 description: Use to perform (or resume, or verify) the one-time repository & release-automation setup this copier-pyproject-generated project needs before its automation works — squash-merge policy, workflow permissions, branch protection / ruleset, PyPI trusted publishing, GitHub Pages, Discussions, and the optional secrets/App installs. Reach for it on "set up this repo", "finish setup", "wire up releases", "why hasn't the release PR opened", or when a fresh clone needs its GitHub settings applied. The setup is invisible to CI (a green build proves nothing), so re-run this anytime to see what is still missing.
 name: repo-setup
 user_invocable: false
-# Content-Hash: blake3:e63214085d3caa49bf153eafec3275fa6227fa8a515f8ab08cce7d8e51bdeff8
-# Source-Hash: blake3:e987d77367037fc27574a19c61a749251056d12b4f6bfa0c8de88c64ba0cf5d5
+# Content-Hash: blake3:586c16a3b542e7544cc27c578d49569a7ac4440934aa4666f89c29ee2c514f10
+# Source-Hash: blake3:a32363786f2418d21d1ecf3ba54c75af029001b7ec58eed95eb6817d7dbf1dab
 ---
 
 # Set up this repository's release & maintenance automation
@@ -83,7 +83,7 @@ exit 0 means done. On a red check, branch on the step's class:
 
 1. **Green** → done. Say so briefly, continue.
 2. **Deferred + red** → check the step's precondition. Unmet → record
-   "deferred until <precondition>" and **continue** to the next step; do not run
+   "deferred until" plus the unmet precondition and **continue** to the next step; do not run
    its `[AGENT]` command. Met → handle it as **Required** (case 3 or 4).
 3. **Required `[AGENT]` + red** → run the `[AGENT]` command, re-run the
    `[CHECK]`. Green → continue. Still red → record it as a **blocker** (with the

@@ -80,7 +80,7 @@ exit 0 means done. On a red check, branch on the step's class:
 
 1. **Green** → done. Say so briefly, continue.
 2. **Deferred + red** → check the step's precondition. Unmet → record
-   "deferred until <precondition>" and **continue** to the next step; do not run
+   "deferred until" plus the unmet precondition and **continue** to the next step; do not run
    its `[AGENT]` command. Met → handle it as **Required** (case 3 or 4).
 3. **Required `[AGENT]` + red** → run the `[AGENT]` command, re-run the
    `[CHECK]`. Green → continue. Still red → record it as a **blocker** (with the
