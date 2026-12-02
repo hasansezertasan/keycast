@@ -2,8 +2,8 @@
 description: Use to perform (or resume, or verify) the one-time repository & release-automation setup this copier-pyproject-generated project needs before its automation works — squash-merge policy, workflow permissions, branch protection / ruleset, PyPI trusted publishing, GitHub Pages, Discussions, and the optional secrets/App installs. Reach for it on "set up this repo", "finish setup", "wire up releases", "why hasn't the release PR opened", or when a fresh clone needs its GitHub settings applied. The setup is invisible to CI (a green build proves nothing), so re-run this anytime to see what is still missing.
 name: repo-setup
 user_invocable: false
-# Content-Hash: blake3:f821c768a240ee7f13921aca1e5135d0ffbde7cb94870fa6d96af239177c1131
-# Source-Hash: blake3:1cdb35a6e61267bbe45cfbd2cbabe0606c7592f2200d1c396447556188c729c4
+# Content-Hash: blake3:b16125dc8dc6f196f6332c6057bc01944374840a5fdaaacd440498e007bf3ac5
+# Source-Hash: blake3:29b7ebc06cc74f17069856fbcce71df6748aec037616fbfa4d43143f27e6dcce
 ---
 
 # Set up this repository's release & maintenance automation
@@ -102,7 +102,7 @@ pending human handoffs, and the optional steps left unconfigured.
 
 - **Register the PyPI publisher before the first release**, and do the
   merge-policy step first — several later steps depend on it.
-- **Do not transcribe commands from memory.** Run what `setup.rst` ships on the
+- **Do not transcribe commands from memory.** Run what `REPOSITORY_SETUP.rst` ships on the
   template version this project is on.
 - Cross-check `.copier-answers.yml` to confirm which optional integrations are
   even relevant — the doc already renders only the applicable ones. Optional

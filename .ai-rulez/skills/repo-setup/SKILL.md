@@ -99,7 +99,7 @@ pending human handoffs, and the optional steps left unconfigured.
 
 - **Register the PyPI publisher before the first release**, and do the
   merge-policy step first — several later steps depend on it.
-- **Do not transcribe commands from memory.** Run what `setup.rst` ships on the
+- **Do not transcribe commands from memory.** Run what `REPOSITORY_SETUP.rst` ships on the
   template version this project is on.
 - Cross-check `.copier-answers.yml` to confirm which optional integrations are
   even relevant — the doc already renders only the applicable ones. Optional
