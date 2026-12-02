@@ -9,7 +9,7 @@ Regenerate: ai-rulez generate
 
 Docs: https://github.com/Goldziher/ai-rulez
 Content-Hash: blake3:a127e8628215bdf0bff8dd885a10358addad896632c60faad29cfdd2541e4eb9
-Source-Hash: blake3:a32363786f2418d21d1ecf3ba54c75af029001b7ec58eed95eb6817d7dbf1dab
+Source-Hash: blake3:7c75a4b2e7f644d62f6e456f7f6993b76726c52302821d53bcc9bccb55306e8a
 -->
 
 # keycast

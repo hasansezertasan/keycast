@@ -2,8 +2,8 @@
 description: Use to perform (or resume, or verify) the one-time repository & release-automation setup this copier-pyproject-generated project needs before its automation works — squash-merge policy, workflow permissions, branch protection / ruleset, PyPI trusted publishing, GitHub Pages, Discussions, and the optional secrets/App installs. Reach for it on "set up this repo", "finish setup", "wire up releases", "why hasn't the release PR opened", or when a fresh clone needs its GitHub settings applied. The setup is invisible to CI (a green build proves nothing), so re-run this anytime to see what is still missing.
 name: repo-setup
 user_invocable: false
-# Content-Hash: blake3:586c16a3b542e7544cc27c578d49569a7ac4440934aa4666f89c29ee2c514f10
-# Source-Hash: blake3:a32363786f2418d21d1ecf3ba54c75af029001b7ec58eed95eb6817d7dbf1dab
+# Content-Hash: blake3:fb2fab4db8a032f1ef4b12a4d1a975e04941d3ea81319d89435327589b0788ee
+# Source-Hash: blake3:7c75a4b2e7f644d62f6e456f7f6993b76726c52302821d53bcc9bccb55306e8a
 ---
 
 # Set up this repository's release & maintenance automation
@@ -48,15 +48,16 @@ collect blockers and report them together.
   check here must be resolved for the project to work unless the guide marks it
   not applicable.
 - **Deferred** — a step whose precondition does not hold yet. Once it holds, the
-  step is **Required**.
+  step is **Required**. Run the probes as written from inside the clone: `gh api`
+  fills `{owner}` and `{repo}` from the current repository.
   - **GitHub Pages** (the PR doc previews ride on the same `gh-pages` branch and
     need no separate step). Precondition: the `gh-pages` branch exists
     (`gh api repos/{owner}/{repo}/branches/gh-pages` succeeds). The first
     release's `deploy-docs` job creates it, so its `[CHECK]` is expected red on a
     fresh repo.
   - **Branch protection**. Precondition: the template scaffolding is on the
-    default branch (`gh api "repos/{owner}/{repo}/contents/.github/workflows/check-pr-title.yml?ref=<default branch>"`
-    succeeds). Before that, the first pull request cannot report the
+    default branch (`gh api repos/{owner}/{repo}/contents/.github/workflows/check-pr-title.yml`
+    succeeds; without `?ref=` the contents API reads the default branch). Before that, the first pull request cannot report the
     `pull_request_target` contexts the ruleset requires and stays blocked — see
     the guide's "Apply protection *after* the first merge" note. If the user
     chooses to admin-merge that first pull request instead, the step is

@@ -3,7 +3,7 @@ description: Reconcile an initial copier-pyproject adoption, an update to a newe
 name: template-adoption
 user_invocable: false
 # Content-Hash: blake3:9f7470340805305ce74809b71349976eb7a51b24442f1535f79125c861e0f7f1
-# Source-Hash: blake3:a32363786f2418d21d1ecf3ba54c75af029001b7ec58eed95eb6817d7dbf1dab
+# Source-Hash: blake3:7c75a4b2e7f644d62f6e456f7f6993b76726c52302821d53bcc9bccb55306e8a
 ---
 
 # Reconcile template adoption and updates

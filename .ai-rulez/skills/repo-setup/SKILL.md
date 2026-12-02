@@ -45,15 +45,16 @@ collect blockers and report them together.
   check here must be resolved for the project to work unless the guide marks it
   not applicable.
 - **Deferred** — a step whose precondition does not hold yet. Once it holds, the
-  step is **Required**.
+  step is **Required**. Run the probes as written from inside the clone: `gh api`
+  fills `{owner}` and `{repo}` from the current repository.
   - **GitHub Pages** (the PR doc previews ride on the same `gh-pages` branch and
     need no separate step). Precondition: the `gh-pages` branch exists
     (`gh api repos/{owner}/{repo}/branches/gh-pages` succeeds). The first
     release's `deploy-docs` job creates it, so its `[CHECK]` is expected red on a
     fresh repo.
   - **Branch protection**. Precondition: the template scaffolding is on the
-    default branch (`gh api "repos/{owner}/{repo}/contents/.github/workflows/check-pr-title.yml?ref=<default branch>"`
-    succeeds). Before that, the first pull request cannot report the
+    default branch (`gh api repos/{owner}/{repo}/contents/.github/workflows/check-pr-title.yml`
+    succeeds; without `?ref=` the contents API reads the default branch). Before that, the first pull request cannot report the
     `pull_request_target` contexts the ruleset requires and stays blocked — see
     the guide's "Apply protection *after* the first merge" note. If the user
     chooses to admin-merge that first pull request instead, the step is
