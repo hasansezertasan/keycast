@@ -8,8 +8,8 @@ Use MCP server: npx -y ai-rulez@latest mcp
 Regenerate: ai-rulez generate
 
 Docs: https://github.com/Goldziher/ai-rulez
-Content-Hash: blake3:7b75707653c062f76be540bba7a9b9f6c97cb8724b20953609371e39db0c7857
-Source-Hash: blake3:160300b84de9e4aa829fbe917859ea6852fbe85eb0a63966e9f4ada0ac325ad0
+Content-Hash: blake3:a127e8628215bdf0bff8dd885a10358addad896632c60faad29cfdd2541e4eb9
+Source-Hash: blake3:1cdb35a6e61267bbe45cfbd2cbabe0606c7592f2200d1c396447556188c729c4
 -->
 
 # keycast
@@ -146,4 +146,4 @@ before opening one:
 | Changelog (owned by release-please) | `CHANGELOG.md` |
 | User documentation | `README.md`, `docs/` (API, ARCHITECTURE, DESIGN_DECISIONS, COMPARISON, PROJECT_OVERVIEW, `adr/`) |
 | Published docs site (Sphinx, versioned) | `docs/index.rst` + `usage.rst`, `installation.rst`, `configuration.rst`, `modules.rst`, `cli-reference.md` |
-| Repository one-time setup | `docs/maintaining/setup.rst` |
+| Repository one-time setup | `REPOSITORY_SETUP.rst` |

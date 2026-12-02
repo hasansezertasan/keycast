@@ -12,4 +12,4 @@ priority: medium
 | Changelog (owned by release-please) | `CHANGELOG.md` |
 | User documentation | `README.md`, `docs/` (API, ARCHITECTURE, DESIGN_DECISIONS, COMPARISON, PROJECT_OVERVIEW, `adr/`) |
 | Published docs site (Sphinx, versioned) | `docs/index.rst` + `usage.rst`, `installation.rst`, `configuration.rst`, `modules.rst`, `cli-reference.md` |
-| Repository one-time setup | `docs/maintaining/setup.rst` |
+| Repository one-time setup | `REPOSITORY_SETUP.rst` |

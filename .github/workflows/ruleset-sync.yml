@@ -13,7 +13,7 @@ name: Sync repository ruleset
 # dispatched from any other branch resolves an empty secret.
 # When the secret is absent the job logs a notice and exits successfully, so a
 # freshly generated repository is never blocked. See
-# docs/maintaining/setup.rst ("Restrict the ruleset-sync environment").
+# REPOSITORY_SETUP.rst ("Branch protection").
 #
 # DO NOT REMOVE workflow_dispatch. It looks like a token-exfiltration surface —
 # a manual run executes this file from the *selected branch*, so any guard

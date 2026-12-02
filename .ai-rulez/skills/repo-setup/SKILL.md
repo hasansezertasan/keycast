@@ -16,7 +16,7 @@ safe to re-run: it reports what is already done and resumes at the first gap.
 
 ## The single source of truth
 
-`docs/maintaining/setup.rst` is the manifest. Every step there carries three
+`REPOSITORY_SETUP.rst` is the manifest. Every step there carries three
 tags:
 
 - **`[AGENT]`** — a shell command you can run unattended.
@@ -62,7 +62,7 @@ collect blockers and report them together.
 Prerequisites: an authenticated `gh` CLI (`gh auth status`). If `gh` is missing
 or unauthenticated, stop and ask the user to run `gh auth login` first.
 
-Read `docs/maintaining/setup.rst` top to bottom (its order is the dependency
+Read `REPOSITORY_SETUP.rst` top to bottom (its order is the dependency
 order). Classify each step first. For **Not applicable** or **Deferred
 integration**, record the reason and continue without running its commands
 or checks. For each remaining step, run its `[CHECK]` (the shell block under `**[CHECK]**`);

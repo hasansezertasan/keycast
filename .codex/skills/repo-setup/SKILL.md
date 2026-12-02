@@ -1,8 +1,8 @@
 ---
 name: repo-setup
 description: "Use to perform (or resume, or verify) the one-time repository & release-automation setup this copier-pyproject-generated project needs before its automation works — squash-merge policy, workflow permissions, branch protection / ruleset, PyPI trusted publishing, GitHub Pages, Discussions, and the optional secrets/App installs. Reach for it on \"set up this repo\", \"finish setup\", \"wire up releases\", \"why hasn't the release PR opened\", or when a fresh clone needs its GitHub settings applied. The setup is invisible to CI (a green build proves nothing), so re-run this anytime to see what is still missing."
-# Content-Hash: blake3:2accb6ac0575156409a4451fdb602385c9114108238f10ee5cc55bf1c8505c06
-# Source-Hash: blake3:160300b84de9e4aa829fbe917859ea6852fbe85eb0a63966e9f4ada0ac325ad0
+# Content-Hash: blake3:f821c768a240ee7f13921aca1e5135d0ffbde7cb94870fa6d96af239177c1131
+# Source-Hash: blake3:1cdb35a6e61267bbe45cfbd2cbabe0606c7592f2200d1c396447556188c729c4
 ---
 
 # Set up this repository's release & maintenance automation
@@ -18,7 +18,7 @@ safe to re-run: it reports what is already done and resumes at the first gap.
 
 ## The single source of truth
 
-`docs/maintaining/setup.rst` is the manifest. Every step there carries three
+`REPOSITORY_SETUP.rst` is the manifest. Every step there carries three
 tags:
 
 - **`[AGENT]`** — a shell command you can run unattended.
@@ -64,7 +64,7 @@ collect blockers and report them together.
 Prerequisites: an authenticated `gh` CLI (`gh auth status`). If `gh` is missing
 or unauthenticated, stop and ask the user to run `gh auth login` first.
 
-Read `docs/maintaining/setup.rst` top to bottom (its order is the dependency
+Read `REPOSITORY_SETUP.rst` top to bottom (its order is the dependency
 order). Classify each step first. For **Not applicable** or **Deferred
 integration**, record the reason and continue without running its commands
 or checks. For each remaining step, run its `[CHECK]` (the shell block under `**[CHECK]**`);
