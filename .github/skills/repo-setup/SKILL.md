@@ -1,8 +1,8 @@
 ---
 name: repo-setup
 description: "Use to perform (or resume, or verify) the one-time repository & release-automation setup this copier-pyproject-generated project needs before its automation works — squash-merge policy, workflow permissions, branch protection / ruleset, PyPI trusted publishing, GitHub Pages, Discussions, and the optional secrets/App installs. Reach for it on \"set up this repo\", \"finish setup\", \"wire up releases\", \"why hasn't the release PR opened\", or when a fresh clone needs its GitHub settings applied. The setup is invisible to CI (a green build proves nothing), so re-run this anytime to see what is still missing."
-# Content-Hash: blake3:fb2fab4db8a032f1ef4b12a4d1a975e04941d3ea81319d89435327589b0788ee
-# Source-Hash: blake3:7c75a4b2e7f644d62f6e456f7f6993b76726c52302821d53bcc9bccb55306e8a
+# Content-Hash: blake3:df5c5b830c2fcfcb2a1e6f807975eb0860d7a4413bae23c204cf9bf787d2a465
+# Source-Hash: blake3:15925278c9eaa95b22f286153eeda3b1ea3769b32b09467e67238afda3f76a44
 ---
 
 # Set up this repository's release & maintenance automation
@@ -81,7 +81,11 @@ integration**, record the reason and continue without running its commands
 or checks. For each remaining step, run its `[CHECK]` (the shell block under `**[CHECK]**`);
 exit 0 means done. On a red check, branch on the step's class:
 
-1. **Green** → done. Say so briefly, continue.
+1. **Green** → done. Say so briefly, continue. For a **Deferred** step, check
+   its precondition first: green while the precondition is unmet means the
+   step was applied too early (for branch protection, the first scaffolding
+   PR stays blocked). Record it as a **blocker** and point at the guide's fix
+   (admin-merge that first pull request); do not undo it yourself.
 2. **Deferred + red** → check the step's precondition. Unmet → record
    "deferred until" plus the unmet precondition and **continue** to the next step; do not run
    its `[AGENT]` command. Met → handle it as **Required** (case 3 or 4).

@@ -79,7 +79,11 @@ integration**, record the reason and continue without running its commands
 or checks. For each remaining step, run its `[CHECK]` (the shell block under `**[CHECK]**`);
 exit 0 means done. On a red check, branch on the step's class:
 
-1. **Green** → done. Say so briefly, continue.
+1. **Green** → done. Say so briefly, continue. For a **Deferred** step, check
+   its precondition first: green while the precondition is unmet means the
+   step was applied too early (for branch protection, the first scaffolding
+   PR stays blocked). Record it as a **blocker** and point at the guide's fix
+   (admin-merge that first pull request); do not undo it yourself.
 2. **Deferred + red** → check the step's precondition. Unmet → record
    "deferred until" plus the unmet precondition and **continue** to the next step; do not run
    its `[AGENT]` command. Met → handle it as **Required** (case 3 or 4).
