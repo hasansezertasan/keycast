@@ -1,8 +1,8 @@
 ---
 name: template-adoption
 description: "Reconcile an initial copier-pyproject adoption, an update to a newer template version, or a post-update audit against the project's existing behavior. Use for overlapping workflows, Copier conflicts, custom tooling, stale commands, and documentation drift. Repository-settings setup belongs to repo-setup."
-# Content-Hash: blake3:8bac03777874f3f459d00361589005a80a6423cf623c97bb25851b641f735357
-# Source-Hash: blake3:160300b84de9e4aa829fbe917859ea6852fbe85eb0a63966e9f4ada0ac325ad0
+# Content-Hash: blake3:9f7470340805305ce74809b71349976eb7a51b24442f1535f79125c861e0f7f1
+# Source-Hash: blake3:c236968d981d2055f69b22b2ec110976ea1f4c4efac7139c98ec79ad57a63597
 ---
 
 # Reconcile template adoption and updates
@@ -221,7 +221,7 @@ and it changes no behavior: for example, updating a stale documentation command
 to the already-established replacement. If equivalence is uncertain, ask.
 
 Repository-settings changes, credentials, trusted publishing, and App setup
-belong to the sibling **repo-setup** skill and `docs/maintaining/setup.rst`.
+belong to the sibling **repo-setup** skill and `REPOSITORY_SETUP.rst`.
 Use their guidance for setup; do not mutate live settings as audit cleanup.
 
 ## Validate and report

@@ -1,8 +1,8 @@
 ---
 name: repo-setup
 description: "Use to perform (or resume, or verify) the one-time repository & release-automation setup this copier-pyproject-generated project needs before its automation works — squash-merge policy, workflow permissions, branch protection / ruleset, PyPI trusted publishing, GitHub Pages, Discussions, and the optional secrets/App installs. Reach for it on \"set up this repo\", \"finish setup\", \"wire up releases\", \"why hasn't the release PR opened\", or when a fresh clone needs its GitHub settings applied. The setup is invisible to CI (a green build proves nothing), so re-run this anytime to see what is still missing."
-# Content-Hash: blake3:2accb6ac0575156409a4451fdb602385c9114108238f10ee5cc55bf1c8505c06
-# Source-Hash: blake3:160300b84de9e4aa829fbe917859ea6852fbe85eb0a63966e9f4ada0ac325ad0
+# Content-Hash: blake3:3458f5aa5e73a986ebe24b5cec1bc85ec5d533c4f8ce6d0eb795de4c344684b2
+# Source-Hash: blake3:c236968d981d2055f69b22b2ec110976ea1f4c4efac7139c98ec79ad57a63597
 ---
 
 # Set up this repository's release & maintenance automation
@@ -18,7 +18,7 @@ safe to re-run: it reports what is already done and resumes at the first gap.
 
 ## The single source of truth
 
-`docs/maintaining/setup.rst` is the manifest. Every step there carries three
+`REPOSITORY_SETUP.rst` is the manifest. Every step there carries three
 tags:
 
 - **`[AGENT]`** — a shell command you can run unattended.
@@ -43,13 +43,27 @@ collect blockers and report them together.
   is unknown, ask the user; a failed API call alone does not prove eligibility.
   Record the reason and skip that step's commands and checks.
 - **Required** — everything above the `Optional integrations` heading,
-  *except* the deferred GitHub Pages step below. A red check here must be
-  resolved for the project to work unless the guide marks it not applicable.
-- **Deferred** — the **GitHub Pages** step (the PR doc previews ride on the same
-  `gh-pages` branch and need no separate step). It depends on that branch, which
-  the first release's `deploy-docs` job creates, so its `[CHECK]` is expected red
-  on a fresh repo. **Never** run its `[AGENT]` command or stop on it before the
-  first release — record it as "deferred" and continue.
+  *except* the deferred steps below while their precondition is unmet. A red
+  check here must be resolved for the project to work unless the guide marks it
+  not applicable.
+- **Deferred** — a step whose precondition does not hold yet. Once it holds, the
+  step is **Required**. Run the probes as written from inside the clone: `gh api`
+  fills `{owner}` and `{repo}` from the current repository.
+  - **GitHub Pages** (the PR doc previews ride on the same `gh-pages` branch and
+    need no separate step). Precondition: the `gh-pages` branch exists
+    (`gh api repos/{owner}/{repo}/branches/gh-pages` succeeds). The first
+    release's `deploy-docs` job creates it, so its `[CHECK]` is expected red on a
+    fresh repo.
+  - **Branch protection**. Precondition: every `pull_request_target` workflow
+    the ruleset requires is on the default branch — `gh api
+    repos/{owner}/{repo}/contents/.github/workflows/<file>` succeeds for each of
+    `check-pr-title.yml`, `check-branch-name.yml`, `check-linked-issues.yml` and
+    `task-completed-check.yml` (without `?ref=` the contents API reads the
+    default branch). Before that, the first pull request cannot report the
+    `pull_request_target` contexts the ruleset requires and stays blocked — see
+    the guide's "Apply protection *after* the first merge" note. If the user
+    chooses to admin-merge that first pull request instead, the step is
+    Required.
 - **Deferred integration** — an optional integration whose prerequisite is
   unavailable, as specified in the guide. Record the prerequisite, skip its
   commands and checks, and continue.
@@ -64,15 +78,20 @@ collect blockers and report them together.
 Prerequisites: an authenticated `gh` CLI (`gh auth status`). If `gh` is missing
 or unauthenticated, stop and ask the user to run `gh auth login` first.
 
-Read `docs/maintaining/setup.rst` top to bottom (its order is the dependency
+Read `REPOSITORY_SETUP.rst` top to bottom (its order is the dependency
 order). Classify each step first. For **Not applicable** or **Deferred
 integration**, record the reason and continue without running its commands
 or checks. For each remaining step, run its `[CHECK]` (the shell block under `**[CHECK]**`);
 exit 0 means done. On a red check, branch on the step's class:
 
-1. **Green** → done. Say so briefly, continue.
-2. **Deferred + red** → record "deferred until after the first release" and
-   **continue** to the next step. Do not run its `[AGENT]` command.
+1. **Green** → done. Say so briefly, continue. For a **Deferred** step, check
+   its precondition first: green while the precondition is unmet means the
+   step was applied too early (for branch protection, the first scaffolding
+   PR stays blocked). Record it as a **blocker** and point at the guide's fix
+   (admin-merge that first pull request); do not undo it yourself.
+2. **Deferred + red** → check the step's precondition. Unmet → record
+   "deferred until" plus the unmet precondition and **continue** to the next step; do not run
+   its `[AGENT]` command. Met → handle it as **Required** (case 3 or 4).
 3. **Required `[AGENT]` + red** → run the `[AGENT]` command, re-run the
    `[CHECK]`. Green → continue. Still red → record it as a **blocker** (with the
    command output) and continue; do not abort the rest of the walk.
@@ -101,7 +120,7 @@ pending human handoffs, and the optional steps left unconfigured.
 
 - **Register the PyPI publisher before the first release**, and do the
   merge-policy step first — several later steps depend on it.
-- **Do not transcribe commands from memory.** Run what `setup.rst` ships on the
+- **Do not transcribe commands from memory.** Run what `REPOSITORY_SETUP.rst` ships on the
   template version this project is on.
 - Cross-check `.copier-answers.yml` to confirm which optional integrations are
   even relevant — the doc already renders only the applicable ones. Optional

@@ -219,7 +219,7 @@ and it changes no behavior: for example, updating a stale documentation command
 to the already-established replacement. If equivalence is uncertain, ask.
 
 Repository-settings changes, credentials, trusted publishing, and App setup
-belong to the sibling **repo-setup** skill and `docs/maintaining/setup.rst`.
+belong to the sibling **repo-setup** skill and `REPOSITORY_SETUP.rst`.
 Use their guidance for setup; do not mutate live settings as audit cleanup.
 
 ## Validate and report

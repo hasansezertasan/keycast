@@ -315,7 +315,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
       - name: Note skipped coverage upload
         if: ${{ matrix.os == 'ubuntu-latest' && env.CODECOV_TOKEN_SET != 'true' && env.REPO_IS_PUBLIC != 'true' }}
-        run: echo "::notice::CODECOV_TOKEN secret is not set and this repo is private — skipping the Codecov upload. See docs/maintaining/setup.rst (Repository setup) to enable coverage reporting."
+        run: echo "::notice::CODECOV_TOKEN secret is not set and this repo is private — skipping the Codecov upload. See REPOSITORY_SETUP.rst (Repository setup) to enable coverage reporting."
       - name: Render coverage HTML (ubuntu only)
         if: matrix.os == 'ubuntu-latest'
         shell: bash
