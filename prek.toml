@@ -128,17 +128,13 @@ hooks = [
   # `prek run --all-files` runs this hook there too. Single version source: the
   # `style` group pin (its PyPI wrapper has no separate upstream pre-commit repo
   # revision worth tracking here).
-<<<<<<< before updating
-  { id = "detect-secrets", name = "detect-secrets (pre-commit secret scan)", entry = "uv run --locked --group style detect-secrets-hook --baseline .secrets.baseline", language = "system", pass_filenames = true },
+  { id = "detect-secrets", name = "detect-secrets (pre-commit secret scan)", entry = "uv run --locked --group style detect-secrets-hook --baseline .config/.secrets.baseline", language = "system", pass_filenames = true },
   # ai-rulez regenerates the agent instruction files every host reads (AGENTS.md,
   # CLAUDE.md, ...) from the `.ai-rulez/` sources, which are the only thing anyone
   # edits. It is a *fixing* hook: it rewrites what drifted and fails the run when
   # it had to. Goes through the uv `agents` group to keep a single version pin; it
   # reads the whole `.ai-rulez/` tree, so filenames are not passed.
   { id = "ai-rulez", name = "ai-rulez (regenerate agent instruction files)", entry = "uv run --locked --group agents ai-rulez generate", language = "system", files = '^\.ai-rulez/', pass_filenames = false },
-=======
-  { id = "detect-secrets", name = "detect-secrets (pre-commit secret scan)", entry = "uv run --locked --group style detect-secrets-hook --baseline .config/.secrets.baseline", language = "system", pass_filenames = true },
->>>>>>> after updating
 ]
 
 [[repos]]
@@ -202,20 +198,15 @@ hooks = [{ id = "yamllint", exclude = "^\\.copier-answers\\.yml$", args = ["-c",
 
 [[repos]]
 repo = "https://github.com/DavidAnson/markdownlint-cli2"
-<<<<<<< before updating
 rev = "v0.24.2"
 # The frozen legacy docs under docs/ (API.md, ARCHITECTURE.md, ...) predate the
 # markdownlint style and are GitHub-only reference (excluded from the Sphinx
 # site in conf.py). Reformatting them wholesale would churn hundreds of lines
 # for zero reader value, so the hook skips them; README.md and all other
 # Markdown stay linted.
-hooks = [{ id = "markdownlint-cli2", exclude = "^docs/(API|ARCHITECTURE|COMPARISON|DESIGN_DECISIONS|PACKAGING|PROJECT_OVERVIEW|README)\\.md$" }]
-=======
-rev = "v0.23.3"
 # The config lives in `.config/`, which markdownlint-cli2 never searches, so
 # the hook passes it explicitly. Its `extends` resolves relative to that file.
-hooks = [{ id = "markdownlint-cli2", args = ["--config", ".config/.markdownlint-cli2.jsonc"] }]
->>>>>>> after updating
+hooks = [{ id = "markdownlint-cli2", args = ["--config", ".config/.markdownlint-cli2.jsonc"], exclude = "^docs/(API|ARCHITECTURE|COMPARISON|DESIGN_DECISIONS|PACKAGING|PROJECT_OVERVIEW|README)\\.md$" }]
 
 # shellcheck lints standalone shell scripts a project adds later (workflow
 # `run:` blocks are already shellchecked by actionlint). Delivered via the
