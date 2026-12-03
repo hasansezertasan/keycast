@@ -32,6 +32,7 @@ classifiers = [
   "Operating System :: POSIX :: Linux",
   "Programming Language :: Python :: 3 :: Only",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Programming Language :: Python :: Implementation :: CPython",
   "Topic :: Multimedia :: Graphics :: Presentation",
   "Topic :: Utilities",
@@ -636,6 +637,7 @@ env_list = [
   # so run them in the default CI ``tox run`` invocation.
   "docs-doctest",
   "cli",
+  "3.15",
   "3.14",
 ]
 requires = ["tox>=4"]
@@ -696,7 +698,7 @@ commands = [
   [
     "mypy",
     "--python-version",
-    "3.14",
+    "3.15",
   ],
   # Style runs once on Linux, so explicitly sweep platform-gated branches that
   # mypy would otherwise prune as unreachable on the host platform.
@@ -753,24 +755,33 @@ commands = [
     "--metrics=off",
     "src",
   ],
+  # taplo only auto-discovers `.taplo.toml` at the root, so both passes name
+  # `.config/.taplo.toml` explicitly.
   [
     "taplo",
     "lint",
+    "--config",
+    ".config/.taplo.toml",
     "*.toml",
+    ".config/*.toml",
   ],
   # A strict `--check` gate, not fix mode: a generated file that taplo would
   # rewrite fails its own CI on first push.
-  # `.taplo.toml` disables array auto expand/collapse so the shipped layout is
-  # the canonical one regardless of which components are enabled. The `*.toml`
-  # glob is non-recursive, so it scopes taplo to this project's own root TOML
-  # (pyproject/prek/mise/taplo) without walking vendored `.tox`/`.venv`/
-  # site-packages trees — no `.taplo.toml` exclude config needed.
+  # `.config/.taplo.toml` disables array auto expand/collapse so the shipped
+  # layout is the canonical one regardless of which components are enabled. The
+  # `*.toml` and `.config/*.toml` globs are non-recursive, so they scope taplo to
+  # this project's own TOML (pyproject/prek/cobo.lock at the root, mise/taplo in
+  # `.config/`) without walking vendored `.tox`/`.venv`/site-packages trees — no
+  # exclude config needed.
   [
     "taplo",
     "format",
+    "--config",
+    ".config/.taplo.toml",
     "--check",
     "--diff",
     "*.toml",
+    ".config/*.toml",
   ],
   [
     "typos",
@@ -778,6 +789,8 @@ commands = [
   ],
   [
     "ec",
+    "-config",
+    ".config/.editorconfig-checker.json",
   ],
   # Config/source validation only — the prek `ai-rulez` hook is what regenerates
   # the host files and so what catches drift. Having the check here too means a

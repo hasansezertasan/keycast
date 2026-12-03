@@ -40,7 +40,7 @@ jobs:
         # satisfy cobo's Requires-Python >=3.14 (uv auto-provisions one).
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
       - name: Install mise tools
-        # cobo is pinned in mise.toml (pipx backend, Renovate-tracked) and run
+        # cobo is pinned in .config/mise.toml (pipx backend, Renovate-tracked) and run
         # via `mise exec`, mirroring how ghalint/all-contributors are invoked.
         uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4  # v5.4.0
       - name: Refresh cobo sources
