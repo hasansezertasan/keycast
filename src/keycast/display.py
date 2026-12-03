@@ -28,6 +28,10 @@ from keycast.settings import DisplaySettings  # noqa: TC001
 # fade_duration_ms and max_events.
 _MAX_RETAINED_EVENTS = 10_000
 
+# The module's own clock binding: tests patch this name instead of the shared
+# ``time.monotonic``, which every other thread would see while patched.
+_monotonic = time.monotonic
+
 if TYPE_CHECKING:
     # tkinter is imported lazily in _setup_window so the module stays importable
     # on a Python built without the _tkinter C-extension (e.g. some Homebrew
@@ -352,7 +356,7 @@ class DisplayWindow:
             return
 
         try:
-            current_time = time.monotonic()
+            current_time = _monotonic()
             # Remove events older than fade_duration_ms
             with self._lock:
                 self.events = [
@@ -441,7 +445,7 @@ class DisplayWindow:
                 # without adding noise at the default INFO level.
                 self.logger.debug("show_text_dropped_no_root")
                 return
-            self.events.append((text, time.monotonic()))
+            self.events.append((text, _monotonic()))
             # Runaway backstop: the fade tick normally keeps this list tiny, but
             # cap it so a wedged tick or a pathological input rate cannot grow it
             # without bound. Drops only the oldest rows; recent events (all that

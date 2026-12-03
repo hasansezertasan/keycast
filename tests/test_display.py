@@ -226,7 +226,7 @@ class TestDisplayWindow:
         """_fade_timer drops events older than fade_duration_ms, keeps fresh ones."""
         window = DisplayWindow(DisplaySettings(fade_duration_ms=2000))
 
-        with patch("keycast.display.time.monotonic", return_value=100.0):
+        with patch("keycast.display._monotonic", return_value=100.0):
             # 100.0 - 97.0 = 3s old -> stale (>2000ms); 99.5 -> 0.5s -> fresh.
             # Timestamps are monotonic (not wall-clock) so fade timing survives
             # system-clock jumps.
@@ -407,7 +407,7 @@ class TestDisplayWindow:
         ages past the window while the just-appended one survives.
         """
         window = DisplayWindow(DisplaySettings(fade_duration_ms=500))
-        with patch("keycast.display.time.monotonic") as now:
+        with patch("keycast.display._monotonic") as now:
             now.return_value = 1000.0
             window.show_text("old")
             now.return_value = 1000.4  # 400ms later: still inside the 500ms window

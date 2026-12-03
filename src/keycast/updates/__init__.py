@@ -51,6 +51,10 @@ __all__ = [
 
 logger = logging.getLogger(__name__)
 
+# The module's own clock binding: tests patch this name instead of the shared
+# ``time.time``, which every other thread would see while patched.
+_now = time.time
+
 
 def format_notice(latest: str, source: InstallSource) -> str:
     """Build the user-facing "update available" line.
@@ -166,7 +170,7 @@ def notify_pending_update(  # noqa: C901 — cached-notice/fast-path branches
     # contractually raise-free — so the whole hot path degrades silently at DEBUG
     # to honor the "never crash the caller" promise (ADR-002 offline-safety).
     try:
-        now = time.time() if now is None else now
+        now = _now() if now is None else now
         state = read_state(state_path)
 
         if state.last_seen_tag and is_newer(state.last_seen_tag, current):
