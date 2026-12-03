@@ -199,7 +199,7 @@ class TestNotifyPendingUpdate:
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         path = tmp_path / "u.json"  # missing → due
-        monkeypatch.setattr(updates.time, "time", lambda: 5000.0)
+        monkeypatch.setattr(updates, "_now", lambda: 5000.0)
         spawned: list[object] = []
         updates.notify_pending_update(
             notify=lambda _m: None,
