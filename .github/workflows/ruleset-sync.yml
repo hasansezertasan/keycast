@@ -5,23 +5,25 @@ name: Sync repository ruleset
 # thereafter (idempotent). `.github/rulesets/*.json` is the single source of
 # truth — manual edits in the web UI are reverted on the next push.
 #
-# Requires a `REPO_ADMIN_TOKEN` environment secret on the `ruleset-sync`
-# environment: a fine-grained PAT with
+# Requires a `REPO_ADMIN_TOKEN` secret: a fine-grained PAT with
 # `Administration: read and write` on this repository. The Actions
 # `GITHUB_TOKEN` cannot manage rulesets (it has no `administration` scope).
-# The token lives on the environment, never on the repository, so a run
-# dispatched from any other branch resolves an empty secret.
+# Store it as a secret of the `ruleset-admin` *environment* (required reviewer,
+# deployment branches limited to the default branch), not a repository secret:
+# anyone who can merge a PR can edit this file, and the environment gate is
+# evaluated outside the file, so an edit cannot reach the PAT unreviewed.
 # When the secret is absent the job logs a notice and exits successfully, so a
 # freshly generated repository is never blocked. See
-# docs/maintaining/setup.rst ("Restrict the ruleset-sync environment").
+# REPOSITORY_SETUP.rst ("Branch protection").
 #
 # DO NOT REMOVE workflow_dispatch. It looks like a token-exfiltration surface —
 # a manual run executes this file from the *selected branch*, so any guard
 # inside this file is not a mitigation — but one-time activation runs
 # `gh workflow run ruleset-sync.yml`, and that API requires the trigger to
-# exist. The containment is the `ruleset-sync` environment's deployment-branch
-# policy, which GitHub evaluates OUTSIDE this file so a branch edit cannot
-# bypass it — same pattern as the `publish` environment in release.yml.
+# exist. The containment is the `ruleset-admin` environment's required reviewer
+# and deployment-branch policy, which GitHub evaluates OUTSIDE this file so a
+# branch edit cannot bypass it — same pattern as the `publish` environment in
+# release.yml.
 # Verify that policy is in place rather than deleting this trigger.
 on:
   # Reconcile on every push to the default branch (both main- and master-default
@@ -39,7 +41,7 @@ jobs:
     name: Sync repository ruleset
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment: ruleset-sync
+    environment: ruleset-admin
     permissions:
       contents: read  # only needed to check out on private/internal repos
     steps:
