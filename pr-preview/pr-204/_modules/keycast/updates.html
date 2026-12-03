@@ -168,133 +168,137 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="51">
 </span><span data-line="52"><span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 </span><span data-line="53">
-</span><span data-line="54">
-</span><span data-line="55"><span class="k">def</span><span class="w"> </span><span class="nf">format_notice</span><span class="p">(</span><span class="n">latest</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="n">InstallSource</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-</span><span data-line="56"><span class="w">    </span><span class="sd">"""Build the user-facing "update available" line.</span>
+</span><span data-line="54"><span class="c1"># The module's own clock binding: tests patch this name instead of the shared</span>
+</span><span data-line="55"><span class="c1"># ``time.time``, which every other thread would see while patched.</span>
+</span><span data-line="56"><span class="n">_now</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span>
 </span><span data-line="57">
-</span><span data-line="58"><span class="sd">    Args:</span>
-</span><span data-line="59"><span class="sd">        latest: The newer release tag (a leading ``v`` is dropped for display).</span>
-</span><span data-line="60"><span class="sd">        source: The detected install source, selecting the recommended action.</span>
+</span><span data-line="58">
+</span><span data-line="59"><span class="k">def</span><span class="w"> </span><span class="nf">format_notice</span><span class="p">(</span><span class="n">latest</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="n">InstallSource</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span data-line="60"><span class="w">    </span><span class="sd">"""Build the user-facing "update available" line.</span>
 </span><span data-line="61">
-</span><span data-line="62"><span class="sd">    Returns:</span>
-</span><span data-line="63"><span class="sd">        e.g. ``"keycast 0.5.0 available — brew upgrade --cask keycast"``.</span>
-</span><span data-line="64"><span class="sd">    """</span>
-</span><span data-line="65">    <span class="k">return</span> <span class="sa">f</span><span class="s2">"keycast </span><span class="si">{</span><span class="n">strip_v</span><span class="p">(</span><span class="n">latest</span><span class="p">)</span><span class="si">}</span><span class="s2"> available — </span><span class="si">{</span><span class="n">recommended_action</span><span class="p">(</span><span class="n">source</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
-</span><span data-line="66">
-</span><span data-line="67">
-</span><span data-line="68"><span class="k">def</span><span class="w"> </span><span class="nf">refresh_state</span><span class="p">(</span>
-</span><span data-line="69">    <span class="n">now</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-</span><span data-line="70">    <span class="o">*</span><span class="p">,</span>
-</span><span data-line="71">    <span class="n">path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">UPDATE_CHECK_FILE_PATH</span><span class="p">,</span>
-</span><span data-line="72">    <span class="n">fetch</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="n">fetch_latest_release_tag</span><span class="p">,</span>
-</span><span data-line="73"><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="74"><span class="w">    </span><span class="sd">"""Fetch the latest tag and persist updated throttle state.</span>
-</span><span data-line="75">
-</span><span data-line="76"><span class="sd">    ``last_checked`` is recorded even when the fetch fails, so a persistently</span>
-</span><span data-line="77"><span class="sd">    offline machine is not re-probed on every invocation; ``last_seen_tag`` is</span>
-</span><span data-line="78"><span class="sd">    only advanced on a successful fetch (otherwise the previous value is kept).</span>
+</span><span data-line="62"><span class="sd">    Args:</span>
+</span><span data-line="63"><span class="sd">        latest: The newer release tag (a leading ``v`` is dropped for display).</span>
+</span><span data-line="64"><span class="sd">        source: The detected install source, selecting the recommended action.</span>
+</span><span data-line="65">
+</span><span data-line="66"><span class="sd">    Returns:</span>
+</span><span data-line="67"><span class="sd">        e.g. ``"keycast 0.5.0 available — brew upgrade --cask keycast"``.</span>
+</span><span data-line="68"><span class="sd">    """</span>
+</span><span data-line="69">    <span class="k">return</span> <span class="sa">f</span><span class="s2">"keycast </span><span class="si">{</span><span class="n">strip_v</span><span class="p">(</span><span class="n">latest</span><span class="p">)</span><span class="si">}</span><span class="s2"> available — </span><span class="si">{</span><span class="n">recommended_action</span><span class="p">(</span><span class="n">source</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+</span><span data-line="70">
+</span><span data-line="71">
+</span><span data-line="72"><span class="k">def</span><span class="w"> </span><span class="nf">refresh_state</span><span class="p">(</span>
+</span><span data-line="73">    <span class="n">now</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+</span><span data-line="74">    <span class="o">*</span><span class="p">,</span>
+</span><span data-line="75">    <span class="n">path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">UPDATE_CHECK_FILE_PATH</span><span class="p">,</span>
+</span><span data-line="76">    <span class="n">fetch</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="n">fetch_latest_release_tag</span><span class="p">,</span>
+</span><span data-line="77"><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="78"><span class="w">    </span><span class="sd">"""Fetch the latest tag and persist updated throttle state.</span>
 </span><span data-line="79">
-</span><span data-line="80"><span class="sd">    Args:</span>
-</span><span data-line="81"><span class="sd">        now: Epoch seconds to record as the check time.</span>
-</span><span data-line="82"><span class="sd">        path: The state file path.</span>
-</span><span data-line="83"><span class="sd">        fetch: The tag fetcher (injectable for tests).</span>
-</span><span data-line="84"><span class="sd">    """</span>
-</span><span data-line="85">    <span class="n">tag</span> <span class="o">=</span> <span class="n">fetch</span><span class="p">()</span>
-</span><span data-line="86">    <span class="n">previous</span> <span class="o">=</span> <span class="n">read_state</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
-</span><span data-line="87">    <span class="n">write_state</span><span class="p">(</span>
-</span><span data-line="88">        <span class="n">UpdateState</span><span class="p">(</span><span class="n">last_checked</span><span class="o">=</span><span class="n">now</span><span class="p">,</span> <span class="n">last_seen_tag</span><span class="o">=</span><span class="n">tag</span> <span class="ow">or</span> <span class="n">previous</span><span class="o">.</span><span class="n">last_seen_tag</span><span class="p">),</span> <span class="n">path</span>
-</span><span data-line="89">    <span class="p">)</span>
-</span><span data-line="90">
-</span><span data-line="91">
-</span><span data-line="92"><span class="k">def</span><span class="w"> </span><span class="nf">_spawn_daemon</span><span class="p">(</span><span class="n">target</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="kc">None</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">:</span>
-</span><span data-line="93"><span class="w">    </span><span class="sd">"""Run ``target`` on a daemon thread so it never blocks process exit.</span>
+</span><span data-line="80"><span class="sd">    ``last_checked`` is recorded even when the fetch fails, so a persistently</span>
+</span><span data-line="81"><span class="sd">    offline machine is not re-probed on every invocation; ``last_seen_tag`` is</span>
+</span><span data-line="82"><span class="sd">    only advanced on a successful fetch (otherwise the previous value is kept).</span>
+</span><span data-line="83">
+</span><span data-line="84"><span class="sd">    Args:</span>
+</span><span data-line="85"><span class="sd">        now: Epoch seconds to record as the check time.</span>
+</span><span data-line="86"><span class="sd">        path: The state file path.</span>
+</span><span data-line="87"><span class="sd">        fetch: The tag fetcher (injectable for tests).</span>
+</span><span data-line="88"><span class="sd">    """</span>
+</span><span data-line="89">    <span class="n">tag</span> <span class="o">=</span> <span class="n">fetch</span><span class="p">()</span>
+</span><span data-line="90">    <span class="n">previous</span> <span class="o">=</span> <span class="n">read_state</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+</span><span data-line="91">    <span class="n">write_state</span><span class="p">(</span>
+</span><span data-line="92">        <span class="n">UpdateState</span><span class="p">(</span><span class="n">last_checked</span><span class="o">=</span><span class="n">now</span><span class="p">,</span> <span class="n">last_seen_tag</span><span class="o">=</span><span class="n">tag</span> <span class="ow">or</span> <span class="n">previous</span><span class="o">.</span><span class="n">last_seen_tag</span><span class="p">),</span> <span class="n">path</span>
+</span><span data-line="93">    <span class="p">)</span>
 </span><span data-line="94">
-</span><span data-line="95"><span class="sd">    Args:</span>
-</span><span data-line="96"><span class="sd">        target: The zero-arg callable to run.</span>
-</span><span data-line="97">
-</span><span data-line="98"><span class="sd">    Returns:</span>
-</span><span data-line="99"><span class="sd">        The started thread (returned for tests to join on).</span>
-</span><span data-line="100"><span class="sd">    """</span>
-</span><span data-line="101">    <span class="n">thread</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">target</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"keycast-update-check"</span><span class="p">,</span> <span class="n">daemon</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</span><span data-line="102">    <span class="n">thread</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-</span><span data-line="103">    <span class="k">return</span> <span class="n">thread</span>
-</span><span data-line="104">
-</span><span data-line="105">
-</span><span data-line="106"><span class="k">def</span><span class="w"> </span><span class="nf">_update_enabled</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-</span><span data-line="107"><span class="w">    </span><span class="sd">"""Read the ``check_for_updates`` flag from config without side effects.</span>
+</span><span data-line="95">
+</span><span data-line="96"><span class="k">def</span><span class="w"> </span><span class="nf">_spawn_daemon</span><span class="p">(</span><span class="n">target</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="kc">None</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">:</span>
+</span><span data-line="97"><span class="w">    </span><span class="sd">"""Run ``target`` on a daemon thread so it never blocks process exit.</span>
+</span><span data-line="98">
+</span><span data-line="99"><span class="sd">    Args:</span>
+</span><span data-line="100"><span class="sd">        target: The zero-arg callable to run.</span>
+</span><span data-line="101">
+</span><span data-line="102"><span class="sd">    Returns:</span>
+</span><span data-line="103"><span class="sd">        The started thread (returned for tests to join on).</span>
+</span><span data-line="104"><span class="sd">    """</span>
+</span><span data-line="105">    <span class="n">thread</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">target</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"keycast-update-check"</span><span class="p">,</span> <span class="n">daemon</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span data-line="106">    <span class="n">thread</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+</span><span data-line="107">    <span class="k">return</span> <span class="n">thread</span>
 </span><span data-line="108">
-</span><span data-line="109"><span class="sd">    Loads settings via the JSON source (no first-run write, unlike</span>
-</span><span data-line="110"><span class="sd">    ``create_settings_file``). A missing or corrupt config degrades to the</span>
-</span><span data-line="111"><span class="sd">    default (enabled); real corrupt-config recovery happens on the app path.</span>
+</span><span data-line="109">
+</span><span data-line="110"><span class="k">def</span><span class="w"> </span><span class="nf">_update_enabled</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+</span><span data-line="111"><span class="w">    </span><span class="sd">"""Read the ``check_for_updates`` flag from config without side effects.</span>
 </span><span data-line="112">
-</span><span data-line="113"><span class="sd">    Returns:</span>
-</span><span data-line="114"><span class="sd">        Whether automatic update checks are enabled.</span>
-</span><span data-line="115"><span class="sd">    """</span>
-</span><span data-line="116">    <span class="k">try</span><span class="p">:</span>
-</span><span data-line="117">        <span class="kn">from</span><span class="w"> </span><span class="nn">keycast.settings</span><span class="w"> </span><span class="kn">import</span> <span class="n">Settings</span>
-</span><span data-line="118">
-</span><span data-line="119">        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">Settings</span><span class="p">()</span><span class="o">.</span><span class="n">check_for_updates</span><span class="p">)</span>
-</span><span data-line="120">    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-</span><span data-line="121">        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
-</span><span data-line="122">            <span class="s2">"Could not read check_for_updates; defaulting to enabled"</span><span class="p">,</span> <span class="n">exc_info</span><span class="o">=</span><span class="kc">True</span>
-</span><span data-line="123">        <span class="p">)</span>
-</span><span data-line="124">        <span class="k">return</span> <span class="kc">True</span>
-</span><span data-line="125">
-</span><span data-line="126">
+</span><span data-line="113"><span class="sd">    Loads settings via the JSON source (no first-run write, unlike</span>
+</span><span data-line="114"><span class="sd">    ``create_settings_file``). A missing or corrupt config degrades to the</span>
+</span><span data-line="115"><span class="sd">    default (enabled); real corrupt-config recovery happens on the app path.</span>
+</span><span data-line="116">
+</span><span data-line="117"><span class="sd">    Returns:</span>
+</span><span data-line="118"><span class="sd">        Whether automatic update checks are enabled.</span>
+</span><span data-line="119"><span class="sd">    """</span>
+</span><span data-line="120">    <span class="k">try</span><span class="p">:</span>
+</span><span data-line="121">        <span class="kn">from</span><span class="w"> </span><span class="nn">keycast.settings</span><span class="w"> </span><span class="kn">import</span> <span class="n">Settings</span>
+</span><span data-line="122">
+</span><span data-line="123">        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">Settings</span><span class="p">()</span><span class="o">.</span><span class="n">check_for_updates</span><span class="p">)</span>
+</span><span data-line="124">    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+</span><span data-line="125">        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+</span><span data-line="126">            <span class="s2">"Could not read check_for_updates; defaulting to enabled"</span><span class="p">,</span> <span class="n">exc_info</span><span class="o">=</span><span class="kc">True</span>
+</span><span data-line="127">        <span class="p">)</span>
+</span><span data-line="128">        <span class="k">return</span> <span class="kc">True</span>
+</span><span data-line="129">
+</span><span data-line="130">
 <div class="viewcode-block" id="notify_pending_update">
 <a class="viewcode-back" href="../../modules.html#keycast.updates.notify_pending_update">[docs]</a>
-</span><span data-line="127"><span class="k">def</span><span class="w"> </span><span class="nf">notify_pending_update</span><span class="p">(</span>  <span class="c1"># noqa: C901 — cached-notice/fast-path branches</span>
-</span><span data-line="128">    <span class="o">*</span><span class="p">,</span>
-</span><span data-line="129">    <span class="n">notify</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">str</span><span class="p">],</span> <span class="kc">None</span><span class="p">],</span>
-</span><span data-line="130">    <span class="n">current</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">__version__</span><span class="p">,</span>
-</span><span data-line="131">    <span class="n">enabled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span data-line="132">    <span class="n">state_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">UPDATE_CHECK_FILE_PATH</span><span class="p">,</span>
-</span><span data-line="133">    <span class="n">now</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span data-line="134">    <span class="n">interval</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">CHECK_INTERVAL_SECONDS</span><span class="p">,</span>
-</span><span data-line="135">    <span class="n">fetch</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="n">fetch_latest_release_tag</span><span class="p">,</span>
-</span><span data-line="136">    <span class="n">spawn</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Callable</span><span class="p">[[],</span> <span class="kc">None</span><span class="p">]],</span> <span class="nb">object</span><span class="p">]</span> <span class="o">=</span> <span class="n">_spawn_daemon</span><span class="p">,</span>
-</span><span data-line="137"><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="138"><span class="w">    </span><span class="sd">"""Surface a cached update notice and refresh the cache in the background.</span>
-</span><span data-line="139">
-</span><span data-line="140"><span class="sd">    The hot path does **no** network I/O: it reads the cached state and, if a</span>
-</span><span data-line="141"><span class="sd">    newer version than ``current`` is already known, calls ``notify`` once. When</span>
-</span><span data-line="142"><span class="sd">    the throttle window has elapsed it then schedules a background refresh whose</span>
-</span><span data-line="143"><span class="sd">    result surfaces on a *later* invocation.</span>
-</span><span data-line="144">
-</span><span data-line="145"><span class="sd">    Args:</span>
-</span><span data-line="146"><span class="sd">        notify: Sink for the notice string (overlay ``show_text`` for the GUI,</span>
-</span><span data-line="147"><span class="sd">            an stderr writer for the CLI). Called at most once.</span>
-</span><span data-line="148"><span class="sd">        current: The installed version to compare against.</span>
-</span><span data-line="149"><span class="sd">        enabled: The opt-out flag; when ``None`` it is read from config.</span>
-</span><span data-line="150"><span class="sd">        state_path: The throttle state file path.</span>
-</span><span data-line="151"><span class="sd">        now: Current epoch seconds (defaults to ``time.time()``).</span>
-</span><span data-line="152"><span class="sd">        interval: Minimum seconds between background refreshes.</span>
-</span><span data-line="153"><span class="sd">        fetch: The tag fetcher (injectable for tests).</span>
-</span><span data-line="154"><span class="sd">        spawn: Runs the refresh callable (a daemon thread by default; tests pass</span>
-</span><span data-line="155"><span class="sd">            a synchronous runner).</span>
-</span><span data-line="156"><span class="sd">    """</span>
-</span><span data-line="157">    <span class="k">if</span> <span class="n">enabled</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="158">        <span class="n">enabled</span> <span class="o">=</span> <span class="n">_update_enabled</span><span class="p">()</span>
-</span><span data-line="159">    <span class="k">if</span> <span class="ow">not</span> <span class="n">enabled</span><span class="p">:</span>
-</span><span data-line="160">        <span class="k">return</span>
-</span><span data-line="161">
-</span><span data-line="162">    <span class="c1"># Outer guard: this runs on a *foreground* path (Keycast.start on the main</span>
-</span><span data-line="163">    <span class="c1"># thread; the Typer root callback for the CLI), so an unexpected raise here</span>
-</span><span data-line="164">    <span class="c1"># would abort app startup or crash `version`/`info`. detect_install_source()</span>
-</span><span data-line="165">    <span class="c1"># touches the filesystem and `notify` is a caller-supplied sink — neither is</span>
-</span><span data-line="166">    <span class="c1"># contractually raise-free — so the whole hot path degrades silently at DEBUG</span>
-</span><span data-line="167">    <span class="c1"># to honor the "never crash the caller" promise (ADR-002 offline-safety).</span>
-</span><span data-line="168">    <span class="k">try</span><span class="p">:</span>
-</span><span data-line="169">        <span class="n">now</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="k">if</span> <span class="n">now</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">now</span>
-</span><span data-line="170">        <span class="n">state</span> <span class="o">=</span> <span class="n">read_state</span><span class="p">(</span><span class="n">state_path</span><span class="p">)</span>
-</span><span data-line="171">
-</span><span data-line="172">        <span class="k">if</span> <span class="n">state</span><span class="o">.</span><span class="n">last_seen_tag</span> <span class="ow">and</span> <span class="n">is_newer</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">last_seen_tag</span><span class="p">,</span> <span class="n">current</span><span class="p">):</span>
-</span><span data-line="173">            <span class="n">notify</span><span class="p">(</span><span class="n">format_notice</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">last_seen_tag</span><span class="p">,</span> <span class="n">detect_install_source</span><span class="p">()))</span>
-</span><span data-line="174">
-</span><span data-line="175">        <span class="k">if</span> <span class="n">due_for_check</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">now</span><span class="p">,</span> <span class="n">interval</span><span class="p">):</span>
-</span><span data-line="176">            <span class="n">_</span> <span class="o">=</span> <span class="n">spawn</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">refresh_state</span><span class="p">(</span><span class="n">now</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">state_path</span><span class="p">,</span> <span class="n">fetch</span><span class="o">=</span><span class="n">fetch</span><span class="p">))</span>
-</span><span data-line="177">    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-</span><span data-line="178">        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Update notice hot path failed"</span><span class="p">,</span> <span class="n">exc_info</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+</span><span data-line="131"><span class="k">def</span><span class="w"> </span><span class="nf">notify_pending_update</span><span class="p">(</span>  <span class="c1"># noqa: C901 — cached-notice/fast-path branches</span>
+</span><span data-line="132">    <span class="o">*</span><span class="p">,</span>
+</span><span data-line="133">    <span class="n">notify</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">str</span><span class="p">],</span> <span class="kc">None</span><span class="p">],</span>
+</span><span data-line="134">    <span class="n">current</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">__version__</span><span class="p">,</span>
+</span><span data-line="135">    <span class="n">enabled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="136">    <span class="n">state_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">UPDATE_CHECK_FILE_PATH</span><span class="p">,</span>
+</span><span data-line="137">    <span class="n">now</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="138">    <span class="n">interval</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">CHECK_INTERVAL_SECONDS</span><span class="p">,</span>
+</span><span data-line="139">    <span class="n">fetch</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="n">fetch_latest_release_tag</span><span class="p">,</span>
+</span><span data-line="140">    <span class="n">spawn</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Callable</span><span class="p">[[],</span> <span class="kc">None</span><span class="p">]],</span> <span class="nb">object</span><span class="p">]</span> <span class="o">=</span> <span class="n">_spawn_daemon</span><span class="p">,</span>
+</span><span data-line="141"><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="142"><span class="w">    </span><span class="sd">"""Surface a cached update notice and refresh the cache in the background.</span>
+</span><span data-line="143">
+</span><span data-line="144"><span class="sd">    The hot path does **no** network I/O: it reads the cached state and, if a</span>
+</span><span data-line="145"><span class="sd">    newer version than ``current`` is already known, calls ``notify`` once. When</span>
+</span><span data-line="146"><span class="sd">    the throttle window has elapsed it then schedules a background refresh whose</span>
+</span><span data-line="147"><span class="sd">    result surfaces on a *later* invocation.</span>
+</span><span data-line="148">
+</span><span data-line="149"><span class="sd">    Args:</span>
+</span><span data-line="150"><span class="sd">        notify: Sink for the notice string (overlay ``show_text`` for the GUI,</span>
+</span><span data-line="151"><span class="sd">            an stderr writer for the CLI). Called at most once.</span>
+</span><span data-line="152"><span class="sd">        current: The installed version to compare against.</span>
+</span><span data-line="153"><span class="sd">        enabled: The opt-out flag; when ``None`` it is read from config.</span>
+</span><span data-line="154"><span class="sd">        state_path: The throttle state file path.</span>
+</span><span data-line="155"><span class="sd">        now: Current epoch seconds (defaults to ``time.time()``).</span>
+</span><span data-line="156"><span class="sd">        interval: Minimum seconds between background refreshes.</span>
+</span><span data-line="157"><span class="sd">        fetch: The tag fetcher (injectable for tests).</span>
+</span><span data-line="158"><span class="sd">        spawn: Runs the refresh callable (a daemon thread by default; tests pass</span>
+</span><span data-line="159"><span class="sd">            a synchronous runner).</span>
+</span><span data-line="160"><span class="sd">    """</span>
+</span><span data-line="161">    <span class="k">if</span> <span class="n">enabled</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="162">        <span class="n">enabled</span> <span class="o">=</span> <span class="n">_update_enabled</span><span class="p">()</span>
+</span><span data-line="163">    <span class="k">if</span> <span class="ow">not</span> <span class="n">enabled</span><span class="p">:</span>
+</span><span data-line="164">        <span class="k">return</span>
+</span><span data-line="165">
+</span><span data-line="166">    <span class="c1"># Outer guard: this runs on a *foreground* path (Keycast.start on the main</span>
+</span><span data-line="167">    <span class="c1"># thread; the Typer root callback for the CLI), so an unexpected raise here</span>
+</span><span data-line="168">    <span class="c1"># would abort app startup or crash `version`/`info`. detect_install_source()</span>
+</span><span data-line="169">    <span class="c1"># touches the filesystem and `notify` is a caller-supplied sink — neither is</span>
+</span><span data-line="170">    <span class="c1"># contractually raise-free — so the whole hot path degrades silently at DEBUG</span>
+</span><span data-line="171">    <span class="c1"># to honor the "never crash the caller" promise (ADR-002 offline-safety).</span>
+</span><span data-line="172">    <span class="k">try</span><span class="p">:</span>
+</span><span data-line="173">        <span class="n">now</span> <span class="o">=</span> <span class="n">_now</span><span class="p">()</span> <span class="k">if</span> <span class="n">now</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">now</span>
+</span><span data-line="174">        <span class="n">state</span> <span class="o">=</span> <span class="n">read_state</span><span class="p">(</span><span class="n">state_path</span><span class="p">)</span>
+</span><span data-line="175">
+</span><span data-line="176">        <span class="k">if</span> <span class="n">state</span><span class="o">.</span><span class="n">last_seen_tag</span> <span class="ow">and</span> <span class="n">is_newer</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">last_seen_tag</span><span class="p">,</span> <span class="n">current</span><span class="p">):</span>
+</span><span data-line="177">            <span class="n">notify</span><span class="p">(</span><span class="n">format_notice</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">last_seen_tag</span><span class="p">,</span> <span class="n">detect_install_source</span><span class="p">()))</span>
+</span><span data-line="178">
+</span><span data-line="179">        <span class="k">if</span> <span class="n">due_for_check</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">now</span><span class="p">,</span> <span class="n">interval</span><span class="p">):</span>
+</span><span data-line="180">            <span class="n">_</span> <span class="o">=</span> <span class="n">spawn</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">refresh_state</span><span class="p">(</span><span class="n">now</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">state_path</span><span class="p">,</span> <span class="n">fetch</span><span class="o">=</span><span class="n">fetch</span><span class="p">))</span>
+</span><span data-line="181">    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+</span><span data-line="182">        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Update notice hot path failed"</span><span class="p">,</span> <span class="n">exc_info</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 
 </span></pre></div>
         </article><button class="back-to-top" type="button">
