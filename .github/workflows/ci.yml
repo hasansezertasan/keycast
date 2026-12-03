@@ -218,7 +218,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
+        include:
+          - {os: ubuntu-latest, tox_args: "-e 3.15,3.14"}
+          - {os: macos-latest, tox_args: "-e 3.14"}
+          - {os: windows-latest, tox_args: "-e 3.14"}
     runs-on: ${{ matrix.os }}
     name: Run Tests on ${{ matrix.os }}
     if: ${{ github.event.pull_request.draft != true }}
@@ -284,12 +287,12 @@ jobs:
         shell: bash
         run: |
           if [ "$RUNNER_OS" = "Linux" ]; then
-            xvfb-run -a uv run --locked tox run -e 3.14
+            xvfb-run -a uv run --locked tox run ${{ matrix.tox_args }}
           else
-            uv run --locked tox run -e 3.14
+            uv run --locked tox run ${{ matrix.tox_args }}
           fi
       - name: Combine coverage and gate
-        # The 3.14 env measures the installed wheel; combine its per-run data
+        # The 3.14/3.15 envs measure the installed wheel; combine their per-run data
         # and enforce the pyproject `fail_under` gate. Runs everywhere so a
         # platform-gated miss fails against the offending diff, not the release.
         shell: bash

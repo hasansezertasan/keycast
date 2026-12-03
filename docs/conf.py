@@ -107,7 +107,7 @@ autodoc_pydantic_field_show_default = True
 # (requires-python >= 3.14). auto-pytabs otherwise defaults to (3, 7), which
 # would mislabel the rendered examples.
 auto_pytabs_min_version = (3, 14)
-auto_pytabs_max_version = (3, 14)
+auto_pytabs_max_version = (3, 15)
 
 # -- Intersphinx -------------------------------------------------------------
 intersphinx_mapping = {"python": ("https://docs.python.org/3", None)}
