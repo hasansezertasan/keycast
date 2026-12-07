@@ -38,7 +38,7 @@ jobs:
         # only when uv is on PATH; without it, mise falls back to
         # `pipx install` with the runner's older system Python, which cannot
         # satisfy cobo's Requires-Python >=3.14 (uv auto-provisions one).
-        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e  # v10.4.1
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
       - name: Install mise tools
         # cobo is pinned in .config/mise.toml (pipx backend, Renovate-tracked) and run
         # via `mise exec`, mirroring how ghalint/all-contributors are invoked.
