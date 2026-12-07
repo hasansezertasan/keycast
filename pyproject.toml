@@ -122,7 +122,7 @@ deps = [
 # env invoke. The PyPI package is a small launcher that downloads the matching
 # Go binary into a user cache on first run, so the first invocation needs network.
 agents = [
-  "ai-rulez==4.11.5",
+  "ai-rulez==5.13.1",
 ]
 test = [
   "coverage-enable-subprocess==1.0",
