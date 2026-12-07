@@ -89,6 +89,46 @@ repository secret (a repository secret is readable by any workflow edit):
 
    gh secret set REPO_ADMIN_TOKEN --env ruleset-admin --repo hasansezertasan/keycast
 
+**[CHECK]** The token is gated: there is no repository-level
+``REPO_ADMIN_TOKEN``; ``ruleset-admin`` holds it (only a private repository may
+go without), and that environment has a required reviewer and allows
+deployments from the default branch only. In an
+organization, no organization secret of that name may be shared with the
+repository either. A green sync run proves none of this — GitHub creates a
+referenced environment with no protection on first use, and a repository or
+organization secret is still readable from inside it. Projects set up before
+template v1.13.0 stored the token as a repository secret, so re-run this after
+updating:
+
+.. code-block:: sh
+
+   repo=hasansezertasan/keycast
+   # HTTP status of a GET: 200 on success, else the code gh reports (or "error").
+   status() { out=$(gh api "$1" --silent 2>&1) && echo 200 ||
+     { echo "$out" | grep -o 'HTTP [0-9]*' | cut -d' ' -f2 | grep . || echo error; }; }
+   # Listing secrets proves admin access, so a 404 below means "absent".
+   [ "$(status "repos/$repo/actions/secrets")" = 200 ] &&
+   [ "$(status "repos/$repo/actions/secrets/REPO_ADMIN_TOKEN")" = 404 ] &&
+   # An organization secret shared with the repo is just as readable; personal
+   # repositories have none (the endpoint answers 422 for them).
+   owner_type=$(gh api "repos/$repo" --jq .owner.type) &&
+   { [ "$owner_type" = User ] ||
+     { names=$(gh api --paginate "repos/$repo/actions/organization-secrets" --jq '.secrets[].name') &&
+       ! printf '%s\n' "$names" | grep -qx REPO_ADMIN_TOKEN; }; } &&
+   case "$(status "repos/$repo/environments/ruleset-admin/secrets/REPO_ADMIN_TOKEN")" in
+     # No PAT is right only on a private repository, which cannot gate one (above).
+     404) gh api "repos/$repo" --jq .private | grep -qx true ;;
+     200) default=$(gh api "repos/$repo" --jq .default_branch) &&
+          gh api "repos/$repo/environments/ruleset-admin" \
+            --jq 'any(.protection_rules[]; .type == "required_reviewers") and .deployment_branch_policy.custom_branch_policies == true' |
+            grep -qx true &&
+          # The only allowed ref is the default branch (not `*`, not another branch).
+          gh api "repos/$repo/environments/ruleset-admin/deployment-branch-policies" \
+            --jq "[.branch_policies[] | \"\((.type // \"branch\")):\(.name)\"] == [\"branch:$default\"]" |
+            grep -qx true ;;
+     *) false ;;
+   esac
+
 **[AGENT]** Trigger the workflow once (push a change under ``.github/rulesets/``
 or run it directly):
 
