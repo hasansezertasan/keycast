@@ -143,7 +143,7 @@ docs = [
   "sphinx-copybutton==0.5.2",
   "sphinx-design==0.7.0",
   "sphinx-togglebutton==0.4.5",
-  "sphinx-paramlinks==0.6.0",
+  "sphinx-paramlinks==0.6.1",
   "auto-pytabs[sphinx]==0.5.0",
   "myst-parser==4.0.1",
   # Per-page "last updated" footer sourced from git commit dates;
