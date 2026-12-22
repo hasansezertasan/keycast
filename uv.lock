@@ -9,11 +9,15 @@ resolution-markers = [
 
 [[package]]
 name = "ai-rulez"
-version = "4.11.5"
+version = "5.19.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/2f/bb/6fd0ef844126b0b96c810d478017ce579cc5d55be4df50b824b14c3422d4/ai_rulez-4.11.5.tar.gz", hash = "sha256:7d8c8e62c7080ccacb13d486492d7e3ea96fb6b32e8729ac8b5cbb5665ae242a", size = 16849, upload-time = "2026-09-19T10:06:04.636Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/6b/9f/b1891f5f7a2f3b61e85e74ffa1dcd59af28e234862f67203f1e60398315f/ai_rulez-5.19.0.tar.gz", hash = "sha256:2c7d90bfa77359c307dd09d098b63bc232cbbbef2f5dd09fa15b6dd8ac51ea5e", size = 17904, upload-time = "2026-12-21T18:41:56.503Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/5f/68/996a5ff2edd6f5e4a62dbf73fcd51aadaceb45c5917c377f4c599aa0e01b/ai_rulez-4.11.5-py3-none-any.whl", hash = "sha256:63f26a37b6baa2927354f89743f932c643aa3223c51c6c12eebdb5a46bd20b0a", size = 11039, upload-time = "2026-09-19T10:06:03.41Z" },
+    { url = "https://files.pythonhosted.org/packages/2f/e8/90756d0516dbb1602724afb5c60c0ab5936f592635e0d3a70b1a95cddbc0/ai_rulez-5.19.0-py3-none-any.whl", hash = "sha256:b74facee4d0bc6af291d95e2ed203d2bd74ed19399c5703e67b23a8d386cfd07", size = 17779, upload-time = "2026-12-21T18:41:38.507Z" },
+    { url = "https://files.pythonhosted.org/packages/71/66/a24df9f2ae97b579172daabc8cb4b8ba809a0d8c5a510dde58e5e7335e8f/ai_rulez-5.19.0-py3-none-macosx_14_0_arm64.whl", hash = "sha256:4fd9756ce1605c2f3796348379b25c8cbbcb199f4ac8143ffe55f70c959bb6f6", size = 34867751, upload-time = "2026-12-21T18:41:41.106Z" },
+    { url = "https://files.pythonhosted.org/packages/68/ed/e2f610adbabb1dc46892cdf99d6f29183d79b8f5ffc490ae55090332738d/ai_rulez-5.19.0-py3-none-manylinux_2_34_aarch64.whl", hash = "sha256:6f706c25198e82fee9b363c9c18bf37b0986ae8e4b7f482bb2b0b88bdf622992", size = 34365603, upload-time = "2026-12-21T18:41:45.009Z" },
+    { url = "https://files.pythonhosted.org/packages/19/af/e5bc7011d5d7534eac7f5180d813b6851009f1325dfd7952c648d3e27bdf/ai_rulez-5.19.0-py3-none-manylinux_2_34_x86_64.whl", hash = "sha256:243f0a06245c60a8ced63544868952cb6273d245f2e7f51a23310109822cdee4", size = 37562361, upload-time = "2026-12-21T18:41:49.332Z" },
+    { url = "https://files.pythonhosted.org/packages/3f/21/0ced7037e09a6be9810cee0c75abb5eb0f3688ca9f12da03ffccb0e46bbb/ai_rulez-5.19.0-py3-none-win_amd64.whl", hash = "sha256:da6a2884f7c262aae77cf5aa8a087ae20c706c997d50877060454e015bcd97c8", size = 35253559, upload-time = "2026-12-21T18:41:54.194Z" },
 ]
 
 [[package]]
@@ -1250,7 +1254,7 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
-agents = [{ name = "ai-rulez", specifier = "==4.11.5" }]
+agents = [{ name = "ai-rulez", specifier = "==5.19.0" }]
 deps = [
     { name = "creosote", specifier = "==5.2.0" },
     { name = "deptry", specifier = "==0.25.1" },

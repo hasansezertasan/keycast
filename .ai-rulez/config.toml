@@ -8,7 +8,7 @@
 # non-ASCII character would otherwise produce TOML that does not parse, and
 # copier would still report a successful render. `github_repo_name` is validated
 # to a Python identifier, so it is interpolated bare on purpose.
-version = "4.0"
+version = "5.0"
 name = "keycast"
 description = "Keycast is a cross-platform keystroke and mouse click visualizer built in Python."
 # `.gitignore` is a cobo-sealed, sha256-verified block (https://hasansezertasan.github.io/copier-pyproject/context/gitignore-generation/#cobo-generates-the-gitignore-with-a-hash-sealed-fence-and-lockfiles). ai-rulez
@@ -31,8 +31,15 @@ presets = [
   "copilot",
   "opencode",
 ]
+# Pinned by `ai-rulez migrate v5`: the 4.x default. Remove this line to take the v5 default.
+agents_md = false
 
 [header]
 # Generated files are committed, so a timestamp would rewrite every one of them
 # on every run and make the drift check meaningless.
 timestamp = false
+hashes = "full"
+
+# Pinned by `ai-rulez migrate v5`: the 4.x default. Remove this line to take the v5 default.
+[mcp]
+self_server = false
