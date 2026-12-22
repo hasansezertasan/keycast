@@ -6,7 +6,6 @@
     ".claude/rules/package-structure.md",
     ".claude/rules/project-conventions.md",
     ".claude/rules/pull-requests.md",
-    ".claude/settings.json",
     ".claude/skills/repo-setup/SKILL.md",
     ".claude/skills/template-adoption/SKILL.md",
     ".github/copilot-instructions.md",
@@ -20,9 +19,5 @@
     "AGENTS.md",
     "CLAUDE.md",
     "opencode.json"
-  ],
-  "merged": {
-    ".claude/settings.json": [],
-    "opencode.json": []
-  }
+  ]
 }
