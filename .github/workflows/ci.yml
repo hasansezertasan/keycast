@@ -30,7 +30,7 @@ jobs:
         with:
           python-version-file: .python-version
       - name: Setup uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           enable-cache: true
           cache-dependency-glob: |
@@ -40,7 +40,7 @@ jobs:
         # ghalint has no PyPI wrapper or pre-commit hook, so the prek `ghalint`
         # hook runs the mise-managed binary. Install mise's tools (incl. ghalint)
         # and put them on PATH before prek runs.
-        uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4  # v5.4.0
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01  # v5.6.2
       - name: Install headless X server (Linux)
         # The prek `pytest` hook imports the test suite, which imports pynput;
         # pynput imports its Xlib backend at import time and fails with no
@@ -82,7 +82,7 @@ jobs:
         with:
           python-version-file: .python-version
       - name: Setup uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           enable-cache: true
           cache-dependency-glob: |
@@ -116,7 +116,7 @@ jobs:
         with:
           python-version-file: .python-version
       - name: Setup uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           enable-cache: true
           cache-dependency-glob: |
@@ -145,7 +145,7 @@ jobs:
         with:
           python-version-file: .python-version
       - name: Setup uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           enable-cache: true
           cache-dependency-glob: |
@@ -192,7 +192,7 @@ jobs:
         with:
           python-version-file: .python-version
       - name: Setup uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           enable-cache: true
           cache-dependency-glob: |
@@ -218,7 +218,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
+        include:
+          - {os: ubuntu-latest, tox_args: "-e 3.15,3.14"}
+          - {os: macos-latest, tox_args: "-e 3.14"}
+          - {os: windows-latest, tox_args: "-e 3.14"}
     runs-on: ${{ matrix.os }}
     name: Run Tests on ${{ matrix.os }}
     if: ${{ github.event.pull_request.draft != true }}
@@ -264,7 +267,7 @@ jobs:
           python-version-file: .python-version
       - name: Setup uv
         id: setup-uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           enable-cache: true
           cache-dependency-glob: |
@@ -284,12 +287,12 @@ jobs:
         shell: bash
         run: |
           if [ "$RUNNER_OS" = "Linux" ]; then
-            xvfb-run -a uv run --locked tox run -e 3.14
+            xvfb-run -a uv run --locked tox run ${{ matrix.tox_args }}
           else
-            uv run --locked tox run -e 3.14
+            uv run --locked tox run ${{ matrix.tox_args }}
           fi
       - name: Combine coverage and gate
-        # The 3.14 env measures the installed wheel; combine its per-run data
+        # The 3.14/3.15 envs measure the installed wheel; combine their per-run data
         # and enforce the pyproject `fail_under` gate. Runs everywhere so a
         # platform-gated miss fails against the offending diff, not the release.
         shell: bash
@@ -369,7 +372,7 @@ jobs:
         with:
           python-version-file: .python-version
       - name: Setup uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           enable-cache: true
           cache-dependency-glob: |
@@ -433,7 +436,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           enable-cache: true
           # cache-python: enable-cache only caches the uv package cache, NOT the
@@ -490,7 +493,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           enable-cache: true
           # NB: no cache-python on Windows. uv creates a minor-version *junction*

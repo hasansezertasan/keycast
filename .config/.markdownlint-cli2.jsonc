@@ -1,6 +1,6 @@
 {
   "config": {
-    "extends": ".github/linters/.markdownlint.yml",
+    "extends": "../.github/linters/.markdownlint.yml",
   },
   "fix": true,
   // The frozen legacy docs predate the markdownlint style and are GitHub-only
