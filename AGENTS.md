@@ -4,12 +4,11 @@ Project: keycast
 Source: .ai-rulez/config.toml
 
 NEVER edit this file - modify .ai-rulez/ content instead
-Use MCP server: npx -y ai-rulez@latest mcp
 Regenerate: ai-rulez generate
 
 Docs: https://github.com/Goldziher/ai-rulez
-Content-Hash: blake3:a127e8628215bdf0bff8dd885a10358addad896632c60faad29cfdd2541e4eb9
-Source-Hash: blake3:c236968d981d2055f69b22b2ec110976ea1f4c4efac7139c98ec79ad57a63597
+Content-Hash: blake3:4dc3db858449438971bda9ef178e18b0751117d6b6cc0f22809034326120fcd9
+Source-Hash: blake3:b25277b626145e4405cd37c751917f52f27f9e9ffccec7b536534e7e44358451
 -->
 
 # keycast
@@ -147,3 +146,7 @@ before opening one:
 | User documentation | `README.md`, `docs/` (API, ARCHITECTURE, DESIGN_DECISIONS, COMPARISON, PROJECT_OVERVIEW, `adr/`) |
 | Published docs site (Sphinx, versioned) | `docs/index.rst` + `usage.rst`, `installation.rst`, `configuration.rst`, `modules.rst`, `cli-reference.md` |
 | Repository one-time setup | `REPOSITORY_SETUP.rst` |
+
+## Worktrees
+
+After git or your host creates a linked worktree, run `ai-rulez worktree setup <path>` from this checkout to provision it, or `ai-rulez worktree create <path> --branch <branch>` when you create the worktree yourself. Carrying machine-local files into the worktree is opt-in with `--copy-local`; consent is explicit, never a default.

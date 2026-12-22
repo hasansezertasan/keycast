@@ -1,9 +1,8 @@
 ---
 description: Use to perform (or resume, or verify) the one-time repository & release-automation setup this copier-pyproject-generated project needs before its automation works — squash-merge policy, workflow permissions, branch protection / ruleset, PyPI trusted publishing, GitHub Pages, Discussions, and the optional secrets/App installs. Reach for it on "set up this repo", "finish setup", "wire up releases", "why hasn't the release PR opened", or when a fresh clone needs its GitHub settings applied. The setup is invisible to CI (a green build proves nothing), so re-run this anytime to see what is still missing.
 name: repo-setup
-user_invocable: false
 # Content-Hash: blake3:3458f5aa5e73a986ebe24b5cec1bc85ec5d533c4f8ce6d0eb795de4c344684b2
-# Source-Hash: blake3:c236968d981d2055f69b22b2ec110976ea1f4c4efac7139c98ec79ad57a63597
+# Source-Hash: blake3:b25277b626145e4405cd37c751917f52f27f9e9ffccec7b536534e7e44358451
 ---
 
 # Set up this repository's release & maintenance automation
